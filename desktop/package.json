@@ -1,7 +1,7 @@
 {
   "name": "unus-desktop",
   "productName": "Unus",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Trace live handoffs, inspect briefs and edit shared docs across parallel coding agents.",
   "author": "Unus",
@@ -21,21 +21,50 @@
   },
   "build": {
     "appId": "dev.unus.desktop",
-    "files": ["main.cjs", "preload.cjs", "renderer/**/*"],
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer/**/*"
+    ],
     "extraResources": [
-      { "from": "../dist", "to": "dist", "filter": ["**/*.js"] },
-      { "from": "../package.json", "to": "package.json" }
+      {
+        "from": "../dist",
+        "to": "dist",
+        "filter": [
+          "**/*.js"
+        ]
+      },
+      {
+        "from": "../package.json",
+        "to": "package.json"
+      }
     ],
     "win": {
-      "target": ["nsis"]
+      "target": [
+        "nsis"
+      ]
     },
-    "nsis": { "artifactName": "Unus-${version}-setup-${arch}.${ext}" },
+    "nsis": {
+      "artifactName": "Unus-${version}-setup-${arch}.${ext}"
+    },
     "mac": {
       "category": "public.app-category.developer-tools",
       "artifactName": "Unus-${version}-mac-${arch}.${ext}",
       "target": [
-        { "target": "dmg", "arch": ["arm64", "x64"] },
-        { "target": "zip", "arch": ["arm64", "x64"] }
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
       ]
     }
   }
