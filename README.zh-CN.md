@@ -6,12 +6,12 @@
   </picture>
 </p>
 
-<p align="center"><em>Unus — 并行编程智能体的集体无意识。</em></p>
+<p align="center"><em>Unus 将同一项目中其他会话的相关进展整理成简报，发给编程智能体。</em></p>
 
 <p align="center">
   <a href="https://github.com/TigerkidYang/unus/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/TigerkidYang/unus/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white&amp;style=flat-square" alt="CI"></a>
   <a href="https://github.com/TigerkidYang/unus/releases/latest"><img src="https://img.shields.io/github/v/release/TigerkidYang/unus?label=Release&amp;logo=electron&amp;logoColor=white&amp;style=flat-square" alt="Release"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-387557?logo=nodedotjs&amp;logoColor=white&amp;style=flat-square" alt="Node.js 22+"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22.22%2B-387557?logo=nodedotjs&amp;logoColor=white&amp;style=flat-square" alt="Node.js 22.22+"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Zero-Core%20Deps-387557?labelColor=424248&amp;style=flat-square" alt="Zero Core Deps"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52525b?labelColor=424248&amp;style=flat-square" alt="MIT License"></a>
 </p>
@@ -25,13 +25,17 @@
   <a href="README.md">English</a>
 </p>
 
-![左右两个终端中，Claude Code 修改转账接口，Unus 将新的重试规则送入 Codex 新会话，Codex 随即补上请求体不一致时的冲突测试。](assets/hero-sync.webp)
+<p align="center">MIT 许可 · 本地存储 · 自动生成简报需配置模型 · 支持本地和远程端点</p>
 
 Claude Code 在改转账接口，Codex 同时在写重试测试。它们看得到同一份代码，却只有一方知道新约定：同一个幂等键配上不同的请求体，接口应返回 `409 Conflict`。
+
+![左右两个终端中，Claude Code 修改转账接口，Unus 将新的重试规则送入 Codex 新会话，Codex 随即补上请求体不一致时的冲突测试。](assets/hero-sync.webp)
 
 ## 为什么用 Unus？
 
 资料存得再全，也得先有人想到去查。**可 Codex 怎么知道接口约定刚刚变了？**
+
+*并行编程智能体的集体无意识。*
 
 荣格用 *Unus Mundus*（一元世界）描述彼此独立的心灵之下共同的现实。Unus 让并行会话也有了这样的共同基础——无论你是**单个 Agent 多开/跨时间接续多个会话**，还是**跨多个不同 Agent 协同**，都同样自动拉通。它优先在本地工作，配置模型后，便能在后台从已完成的对话中提炼出共享的 Markdown 文档，并为受影响的会话准备简报。
 

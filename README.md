@@ -6,12 +6,12 @@
   </picture>
 </p>
 
-<p align="center"><em>Unus — The collective unconscious for parallel coding agents.</em></p>
+<p align="center"><em>Unus gives coding agents short, relevant updates from other sessions working on the same project.</em></p>
 
 <p align="center">
   <a href="https://github.com/TigerkidYang/unus/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/TigerkidYang/unus/ci.yml?branch=main&amp;label=CI&amp;logo=githubactions&amp;logoColor=white&amp;style=flat-square" alt="CI"></a>
   <a href="https://github.com/TigerkidYang/unus/releases/latest"><img src="https://img.shields.io/github/v/release/TigerkidYang/unus?label=Release&amp;logo=electron&amp;logoColor=white&amp;style=flat-square" alt="Release"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-387557?logo=nodedotjs&amp;logoColor=white&amp;style=flat-square" alt="Node.js 22+"></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22.22%2B-387557?logo=nodedotjs&amp;logoColor=white&amp;style=flat-square" alt="Node.js 22.22+"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Zero-Core%20Deps-387557?labelColor=424248&amp;style=flat-square" alt="Zero Core Deps"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-52525b?labelColor=424248&amp;style=flat-square" alt="MIT License"></a>
 </p>
@@ -25,13 +25,17 @@
   <a href="README.zh-CN.md">Simplified Chinese</a>
 </p>
 
-![In side-by-side terminals, Claude Code changes the transfer API. Unus passes the new retry contract to a fresh Codex session, which writes tests for mismatched payloads.](assets/hero-sync.webp)
+<p align="center">MIT licensed · Local storage · Automatic briefs require a model · Supports local and remote endpoints</p>
 
 Claude Code changes the transfer API while Codex writes retry tests. Both see the same codebase. Only one knows that reusing a key with a different payload should return `409 Conflict`.
+
+![In side-by-side terminals, Claude Code changes the transfer API. Unus passes the new retry contract to a fresh Codex session, which writes tests for mismatched payloads.](assets/hero-sync.webp)
 
 ## Why Unus?
 
 A passive store helps when you know what to ask. **How would Codex know the contract changed?**
+
+*The collective unconscious for parallel coding agents.*
 
 Jung’s *Unus Mundus* describes one reality beneath separate minds. Unus gives parallel sessions a **live, local-first shared substrate** — whether you run multiple sessions of the same agent or work across different agents. With a model configured, it quietly distills completed turns into shared Markdown and prepares a brief when a change matters to another session.
 
