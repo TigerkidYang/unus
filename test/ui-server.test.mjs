@@ -79,7 +79,16 @@ async function fixture(t, disabled = false) {
         JSON.stringify({ cwd, sessionId: 'source', uuid: id + role, message }) + '\n');
     }
   }
-  return { api, event, url, token, dir, ipc, project, claim, turn };
+  // Only a nonempty initial import emits a second config_updated. Wait for it
+  // before appending live turns, since the first scan skips inference.
+  async function registerWithHistory(id) {
+    turn(id);
+    const result = await api('projects', 'POST', project);
+    await event('config_updated');
+    await event('config_updated');
+    return result;
+  }
+  return { api, event, url, token, dir, ipc, project, claim, turn, registerWithHistory };
 }
 
 test('--no-ui leaves IPC running without publishing credentials', t => fixture(t, true));
@@ -142,11 +151,8 @@ test('structured paths survive redaction and the UI token never does', async t =
 });
 
 test('initial import after project registration refreshes the UI', async t => {
-  const { api, event, project, turn } = await fixture(t);
-  turn('existing');
-  const { id } = await api('projects', 'POST', project);
-  await event('config_updated');
-  await event('config_updated');
+  const { api, registerWithHistory } = await fixture(t);
+  const { id } = await registerWithHistory('existing');
   assert.equal((await api('projects/' + id + '/snapshot')).stats.turns, 1);
 });
 
@@ -243,7 +249,7 @@ test('line counts handle repeated and reordered lines', () => {
 });
 
 test('live model changes switch inference and keep saved keys scoped to the endpoint', async t => {
-  const { api, url, dir, project, turn, event } = await fixture(t);
+  const { api, url, dir, registerWithHistory, turn, event } = await fixture(t);
   const calls = [];
   const server = createServer(async (req, res) => {
     let body = '';
@@ -256,7 +262,7 @@ test('live model changes switch inference and keep saved keys scoped to the endp
   t.after(() => server.close());
   for (const [method, path] of [['GET', 'model'], ['PUT', 'model'], ['POST', 'auth/openai/start'], ['POST', 'auth/openai/logout']])
     assert.equal((await fetch(url + '/api/' + path, { method })).status, 401);
-  await api('projects', 'POST', project);
+  await registerWithHistory('existing');
   const key = 'private-key-for-test';
   const model = { authMode: 'api-key', backend: 'openai-chat', model: 'first',
     baseUrl: 'http://127.0.0.1:' + server.address().port + '/v1' };
@@ -279,11 +285,8 @@ test('live model changes switch inference and keep saved keys scoped to the endp
 });
 
 test('snapshot applies participating agents before history limits and invalidates cached totals', async t => {
-  const { api, dir, project, turn, event } = await fixture(t);
-  turn('visible');
-  const { id } = await api('projects', 'POST', project);
-  await event('config_updated');
-  await event('config_updated');
+  const { api, dir, project, registerWithHistory } = await fixture(t);
+  const { id } = await registerWithHistory('visible');
   const db = new Store(dir);
   try {
     const [source] = db.events();
